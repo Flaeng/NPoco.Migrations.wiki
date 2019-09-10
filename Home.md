@@ -7,8 +7,10 @@ The Migrator-class is pretty simple to initialize. Just call one of its construc
 ```csharp
 using (var database = new NPoco.Database("connectionStringName"))
 {
-    var migrator = new NPoco.Migrations.Migrator(database);
-    //Your migration code
+    using (var migrator = new NPoco.Migrations.Migrator(database))
+    {
+        //Your migration code
+    }
 }
 ```
 
