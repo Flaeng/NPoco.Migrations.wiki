@@ -4,8 +4,8 @@ class Day1
 {
     //First we create our model that we want to hold the data
     //For now our requirements are just a table of names with an auto incremented id
-    [TableName("TestModel")]
-    public class TestModel
+    [TableName("User")]
+    public class User
     {
         public int Id { get; set; }
         public string Name { get; set; }
@@ -17,14 +17,14 @@ class Day1
         public void Execute(Migrator Migrator, Database Database)
         {
             //Create the table with the two columns representing our models properties
-            Migrator.CreateTable("TestModel")
+            Migrator.CreateTable("User")
                 .AddColumn("Id", typeof(int)).SetPrimaryKey(true)
                 .AddColumn("Name", typeof(string))
                 .Execute();
 
             //We insert two models so that there are some data in our database. You dont have to do this - you can imagine two users being created through the day
-            Database.Insert(new Day1.TestModel { Name = "John Doe" });
-            Database.Insert(new Day1.TestModel { Name = "Jane Doe" });
+            Database.Insert(new Day1.User { Name = "John Doe" });
+            Database.Insert(new Day1.User { Name = "Jane Doe" });
         }
     }
 
@@ -48,8 +48,8 @@ class Day1
 class Day2
 {
     //First you need to add the two new properties to the model (Firstname and Surname)
-    [TableName("TestModel")]
-    public class TestModel
+    [TableName("User")]
+    public class User
     {
         public int Id { get; set; }
         public string Name { get; set; }
@@ -63,13 +63,13 @@ class Day2
         public void Execute(Migrator Migrator, Database Database)
         {
             //Add the columns to the table
-            Migrator.AlterTable("TestModel")
+            Migrator.AlterTable("User")
                 .AddColumn("Firstname", typeof(string), allowNull: true)
                 .AddColumn("Surname", typeof(string), allowNull: true)
                 .Execute();
 
             //Loop through our existing models and split the name into firstname and surname
-            foreach (Day2.TestModel model in Database.Fetch<Day2.TestModel>())
+            foreach (Day2.User model in Database.Fetch<Day2.User>())
             {
                 var split = model.Name.Split(' ');
                 model.Firstname = split[0];
