@@ -37,5 +37,6 @@ migrator.AlterTable("Model")
 # MigrationBuilder
 
 Now when to run your migration builds? Well... The MigrationBuilder handles this for you.
-View the documentation on the MigrationBuilder for more info :)
+
+[View the documentation on the MigrationBuilder for more info](https://github.com/Flaeng/NPoco.Migrations/wiki/MigrationBuilder) :)
 
